@@ -1,0 +1,30 @@
+{
+  "coverage": {
+    "lines": 100,
+    "branches": 100,
+    "functions": 100,
+    "statements": 100
+  },
+  "tests": 57,
+  "testSeconds": 0.1,
+  "lintWarnings": 0,
+  "vulnerabilities": 0,
+  "size": {
+    "bytes": 31645,
+    "ceiling": 120427,
+    "comparables": [
+      {
+        "name": "connect-pg-simple",
+        "version": "10.0.0",
+        "bytes": 24348,
+        "why": "Keeps sessions in PostgreSQL."
+      },
+      {
+        "name": "@keyv/postgres",
+        "version": "6.2.0",
+        "bytes": 168336,
+        "why": "A PostgreSQL storage behind a common interface."
+      }
+    ]
+  }
+}
