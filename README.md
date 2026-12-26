@@ -1,12 +1,24 @@
 # @gimble/storage-postgres
 
+<img src="https://bluerival.com/oss/gimble/_assets/_mascot/icon_center_300.png" alt="The gimble gibbon" width="180" align="right">
+
+[![Release](https://github.com/BlueRival/gimble-storage-postgres/actions/workflows/release.yml/badge.svg)](https://github.com/BlueRival/gimble-storage-postgres/actions/workflows/release.yml)
+[![codecov](https://codecov.io/gh/BlueRival/gimble-storage-postgres/branch/main/graph/badge.svg)](https://codecov.io/gh/BlueRival/gimble-storage-postgres)
+[![Quality Gate Status](https://sonarqube.us/api/project_badges/measure?project=BlueRival_gimble-storage-postgres&metric=alert_status)](https://sonarqube.us/summary/new_code?id=BlueRival_gimble-storage-postgres)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/gimble-storage-postgres/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/gimble-storage-postgres)
+[![Socket Badge](https://badge.socket.dev/npm/package/@gimble/storage-postgres)](https://badge.socket.dev/npm/package/@gimble/storage-postgres)
+
+**Keeps the CRM connections of [gimble](https://github.com/BlueRival/gimble) in a PostgreSQL database.**
+
+[Documentation](https://bluerival.com/oss/gimble/storage-postgres) &middot; [Change log](https://github.com/BlueRival/gimble-storage-postgres/blob/main/CHANGELOG.md)
+
 Keeps the CRM connections of Gimble in a [PostgreSQL](https://www.postgresql.org) database. Gimble puts one interface in
 front of many CRM systems. Its `createApp` links CRM accounts and encrypts what it stores; this package puts that text in
 one table.
 
 ## Status
 
-In development and not published. It is tested on PostgreSQL 17.
+An early preview, at version 0.0.x: its interface will change. It is tested on PostgreSQL 17.
 
 ## Setup
 
