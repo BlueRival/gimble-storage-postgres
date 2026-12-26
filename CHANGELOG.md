@@ -1,5 +1,9 @@
 # Change log
 
+## 0.0.3 - 2026-12-26
+
+- Internal: the install test installs exactly what the lock file names.
+
 ## 0.0.2 - 2026-12-26
 
 - Internal: a lint rule that no longer applies is gone.
