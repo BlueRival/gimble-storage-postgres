@@ -1,5 +1,11 @@
 # Change log
 
+## 0.0.5 - 2026-12-28
+
+- Changed: `connect({ url })` takes the place of `postgresStorage({ pool })` and `createTable()`. It needs `@gimble/server` 0.0.196 or newer, and brings its own `pg`.
+- Added: `prepare()` makes the table and brings the one of version 0.0.4 up to date.
+- Added: servers in any number of processes share the upkeep of the connections.
+
 ## 0.0.4 - 2026-12-27
 
 - Internal: coverage has a floor of 90 percent of each kind, and the number of tests is no longer recorded.
