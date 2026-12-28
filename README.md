@@ -13,8 +13,8 @@
 [Documentation](https://bluerival.com/oss/gimble/storage-postgres) &middot; [Change log](https://github.com/BlueRival/gimble-storage-postgres/blob/main/CHANGELOG.md)
 
 Keeps the CRM connections of Gimble in a [PostgreSQL](https://www.postgresql.org) database. Gimble puts one interface in
-front of many CRM systems. Its `createApp` links CRM accounts and encrypts what it stores; this package puts that text in
-one table.
+front of many CRM systems. Its `createServer` links CRM accounts and encrypts what it stores; this package puts that text
+in one table.
 
 ## Status
 
@@ -23,31 +23,28 @@ An early preview, at version 0.0.x: its interface will change. It is tested on P
 ## Setup
 
 ```sh
-npm install @gimble/server @gimble/storage-postgres pg
+npm install @gimble/server @gimble/storage-postgres
 ```
-
-Make the table once, in a migration. `createTable()` gives the SQL:
 
 ```ts
-import { createTable, postgresStorage } from '@gimble/storage-postgres';
-import { Pool } from 'pg';
+import { createServer } from '@gimble/server';
+import { connect } from '@gimble/storage-postgres';
 
-const pool = new Pool({ connectionString });
-await pool.query(createTable());
+const storage = connect({ url: 'postgres://user:password@db.example.com:5432/app' });
+await storage.prepare();
+
+const server = createServer({ ...settings, storage });
 ```
 
-Then pass the storage to [`createApp`](https://github.com/BlueRival/gimble/blob/main/README.md#createapp):
+[`createServer`](https://github.com/BlueRival/gimble/blob/main/README.md#createserver) says what the other settings are.
 
-```ts
-const app = createApp({ ...settings, storage: postgresStorage({ pool }) });
-```
-
-- The table is `crm_entries`. For another name, pass the same `table` to both: `createTable('crm.entries')` and
-  `postgresStorage({ pool, table: 'crm.entries' })`.
-- The database user needs to read, insert, update and delete rows of that table.
-- The pool is yours: the package never closes it. Renewing a sign-in holds one of its connections until the CRM answers,
-  so leave room for that.
-- When your pool loses an idle connection, `pg` emits `error` on it. Listen for it, as
-  [the documentation of `pg`](https://node-postgres.com/apis/pool#error) says, or the process ends.
+- `prepare()` makes the table, or brings an older one up to date. Every process can call it when it starts, at the same
+  time as others. The database user needs the right to create a table for that; a table that is right is only looked at.
+- The table is `crm_entries`. For another name, pass `table`, such as `crm.entries`.
+- Renewing a sign-in locks one row until the CRM answers, so two servers never use the same refresh token. Each
+  lock holds one connection to the database, and a storage opens 10 at most.
+- Options of the connection, such as TLS, go into the address:
+  [the documentation of `pg`](https://node-postgres.com/features/connecting#connection-uri) lists them.
+- `await storage.close()` ends the connections. Call `server.close()` first.
 
 Home page: https://bluerival.com/oss/gimble/storage-postgres

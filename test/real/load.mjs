@@ -1,6 +1,5 @@
-import { postgresStorage } from '@gimble/storage-postgres';
-import { Pool } from 'pg';
+import { connect } from '@gimble/storage-postgres';
 
-const storage = postgresStorage({ pool: new Pool() });
-if (typeof storage.change !== 'function') throw new Error('The storage has no change function.');
+const storage = connect({ url: 'postgres://nobody@db.invalid/none' });
+if (typeof storage.claim !== 'function') throw new Error('The storage has no claim function.');
 console.log('Loaded with import.');
