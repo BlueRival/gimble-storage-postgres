@@ -2,7 +2,7 @@
 // https://www.postgresql.org/docs/current/explicit-locking.html (row locks and advisory locks),
 // https://www.postgresql.org/docs/current/sql-select.html (SKIP LOCKED) and
 // https://www.postgresql.org/docs/current/collation.html.
-import type { Storage } from '@gimble/server';
+import type { Storage } from '@gimble/core';
 import { Pool } from 'pg';
 import { quoted } from './layout.js';
 import { storageOn } from './storage.js';

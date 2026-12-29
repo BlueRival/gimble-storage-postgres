@@ -1,4 +1,4 @@
-import { UsageError } from '@gimble/server';
+import { UsageError } from '@gimble/core';
 
 /** The table as SQL names it. The name goes into the text of each query, so only plain names are taken. */
 export function quoted(table: string): string {

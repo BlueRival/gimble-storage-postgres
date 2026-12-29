@@ -23,11 +23,11 @@ An early preview, at version 0.0.x: its interface will change. It is tested on P
 ## Setup
 
 ```sh
-npm install @gimble/server @gimble/storage-postgres
+npm install @gimble/core @gimble/storage-postgres
 ```
 
 ```ts
-import { createServer } from '@gimble/server';
+import { createServer } from '@gimble/core';
 import { connect } from '@gimble/storage-postgres';
 
 const storage = connect({ url: 'postgres://user:password@db.example.com:5432/app' });
