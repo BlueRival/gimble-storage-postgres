@@ -1,8 +1,8 @@
 // Runs the storage against a real PostgreSQL. GIMBLE_POSTGRES_URL names a database the test may make a table in.
 import { randomUUID } from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
-import type { Entry } from '@gimble/server';
-import { storageChecks } from '@gimble/server/testkit';
+import type { Entry } from '@gimble/core';
+import { storageChecks } from '@gimble/core/testkit';
 import { Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { connect } from '../../src/index.js';

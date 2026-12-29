@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import { type Entry, type EntryContent, UsageError } from '@gimble/server';
+import { type Entry, type EntryContent, UsageError } from '@gimble/core';
 import { describe, expect, it, vi } from 'vitest';
 import { connect } from '../../src/index.js';
 import { storageOn } from '../../src/storage.js';

@@ -1,5 +1,9 @@
 # Change log
 
+## 0.0.6 - 2026-12-29
+
+- The package now needs `@gimble/core`, the new name of `@gimble/server`. Install `@gimble/core` and change your imports to it.
+
 ## 0.0.5 - 2026-12-28
 
 - Changed: `connect({ url })` takes the place of `postgresStorage({ pool })` and `createTable()`. It needs `@gimble/server` 0.0.196 or newer, and brings its own `pg`.

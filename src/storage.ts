@@ -1,4 +1,4 @@
-import type { Entry, EntryContent, EntryKey, Storage } from '@gimble/server';
+import type { Entry, EntryContent, EntryKey, Storage } from '@gimble/core';
 import { changesFor } from './layout.js';
 
 type Values = (string | number)[];

@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import { type Entry, UsageError } from '@gimble/server';
+import { type Entry, UsageError } from '@gimble/core';
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { quoted } from '../../src/layout.js';
