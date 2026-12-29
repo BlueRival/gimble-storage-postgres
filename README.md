@@ -14,11 +14,7 @@
 
 Keeps the CRM connections of Gimble in a [PostgreSQL](https://www.postgresql.org) database. Gimble puts one interface in
 front of many CRM systems. Its `createServer` links CRM accounts and encrypts what it stores; this package puts that text
-in one table.
-
-## Status
-
-An early preview, at version 0.0.x: its interface will change. It is tested on PostgreSQL 17.
+in one table. It is tested on PostgreSQL 17.
 
 ## Setup
 
