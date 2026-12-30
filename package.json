@@ -1,6 +1,6 @@
 {
   "name": "@gimble/storage-postgres",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "type": "module",
   "description": "Keeps the CRM connections of Gimble in a PostgreSQL database.",
   "homepage": "https://bluerival.com/oss/gimble/storage-postgres",
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/BlueRival/gimble-storage-postgres/issues"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "BlueRival Software",
   "main": "./dist/cjs/index.js",
   "types": "./dist/cjs/index.d.ts",
@@ -31,7 +31,8 @@
     "dist",
     "src",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "sideEffects": false,
   "engines": {

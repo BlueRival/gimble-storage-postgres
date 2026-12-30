@@ -52,3 +52,10 @@ are.
 - It is tested on PostgreSQL 17.
 
 Home page: https://bluerival.com/oss/gimble/storage-postgres
+
+## License
+
+Apache License 2.0. If you need a different license, write to oss@bluerival.com and we will discuss the details.
+
+See [LICENSE](https://github.com/BlueRival/gimble-storage-postgres/blob/main/LICENSE) and [NOTICE](https://github.com/BlueRival/gimble-storage-postgres/blob/main/NOTICE). Versions up to 0.0.8 keep the MIT license
+they were released under.
