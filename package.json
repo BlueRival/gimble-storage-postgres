@@ -1,6 +1,6 @@
 {
   "name": "@gimble/storage-postgres",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "type": "module",
   "description": "Keeps the CRM connections of Gimble in a PostgreSQL database.",
   "homepage": "https://bluerival.com/oss/gimble/storage-postgres",
