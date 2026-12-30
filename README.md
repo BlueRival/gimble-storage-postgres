@@ -12,9 +12,10 @@
 
 [Documentation](https://bluerival.com/oss/gimble/storage-postgres) &middot; [Change log](https://github.com/BlueRival/gimble-storage-postgres/blob/main/CHANGELOG.md)
 
-Keeps the CRM connections of Gimble in a [PostgreSQL](https://www.postgresql.org) database. Gimble puts one interface in
-front of many CRM systems. Its `createServer` links CRM accounts and encrypts what it stores; this package puts that text
-in one table. It is tested on PostgreSQL 17.
+A customer connects a CRM once and expects it to stay connected: after a deploy, on every server, months later. gimble
+puts one interface in front of many CRM systems and renews those sign-ins. This package keeps them in the
+[PostgreSQL](https://www.postgresql.org) database you already run. gimble encrypts them first, so the table holds no
+readable token.
 
 ## Setup
 
@@ -22,25 +23,32 @@ in one table. It is tested on PostgreSQL 17.
 npm install @gimble/core @gimble/storage-postgres
 ```
 
-```ts
-import { createServer } from '@gimble/core';
-import { connect } from '@gimble/storage-postgres';
+```js
+import { createCore } from '@gimble/core';
+import { PostgresStorage } from '@gimble/storage-postgres';
 
-const storage = connect({ url: 'postgres://user:password@db.example.com:5432/app' });
-await storage.prepare();
-
-const server = createServer({ ...settings, storage });
+const core = createCore({
+  encryptionKey,
+  transport,
+  connectors,
+  storage: new PostgresStorage({ url: 'postgres://user:password@db.example.com:5432/app' }),
+});
+await core.start();
 ```
 
-[`createServer`](https://github.com/BlueRival/gimble/blob/main/README.md#createserver) says what the other settings are.
+[The README of gimble](https://github.com/BlueRival/gimble/blob/main/README.md#createcore) says what the other settings
+are.
 
-- `prepare()` makes the table, or brings an older one up to date. Every process can call it when it starts, at the same
-  time as others. The database user needs the right to create a table for that; a table that is right is only looked at.
-- The table is `crm_entries`. For another name, pass `table`, such as `crm.entries`.
-- Renewing a sign-in locks one row until the CRM answers, so two servers never use the same refresh token. Each
-  lock holds one connection to the database, and a storage opens 10 at most.
-- Options of the connection, such as TLS, go into the address:
-  [the documentation of `pg`](https://node-postgres.com/features/connecting#connection-uri) lists them.
-- `await storage.close()` ends the connections. Call `server.close()` first.
+| Option        | What it is                                                                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `url`         | The address of the database. Options of the connection, such as TLS, go into it: [the documentation of `pg`](https://node-postgres.com/features/connecting#connection-uri) has them. |
+| `tablePrefix` | What the names of the tables start with. It is `gimble_` unless you give another.                                                                                                    |
+
+- `core.start()` connects and makes the table `gimble_credentials` when it is not there. Any number of processes can do
+  so at the same time. The database user needs the right to create a table only for that first time.
+- `core.stop()` closes the connections. A storage opens 10 at most.
+- Every process that uses the same database shares the work: a sign-in is renewed by one of them at a time. No
+  transaction is open while a CRM answers.
+- It is tested on PostgreSQL 17.
 
 Home page: https://bluerival.com/oss/gimble/storage-postgres
